@@ -1,0 +1,122 @@
+Experiment No : 08
+
+Aim : Mini Project Report - For one chosen real-world application as per the syllabus of AAI.
+
+Project Title : VAE Latent Space Visualizer
+
+1. Introduction
+
+Generative AI models can learn the underlying distribution of image data and generate new
+samples. A Variational Autoencoder (VAE) is one such probabilistic deep learning model that
+compresses input data into a continuous latent space and reconstructs it back.
+
+This mini project implements a VAE trained on the MNIST handwritten digit dataset. The model
+learns a 2D latent representation, and an interactive Streamlit web interface allows the user to
+navigate this latent space using two sliders (z1, z2). For every slider position, the decoder
+generates a corresponding digit image in real time.
+
+The project demonstrates core VAE concepts such as encoder-decoder design, reparameterization
+trick, ELBO optimization, and latent space visualization.
+
+2. Problem Statement
+
+Most students understand classification models but struggle to intuitively understand generative
+models and latent representations. Traditional static examples do not clearly show how changing
+latent variables affects generated outputs.
+
+Hence, there is a need for an interactive and educational system that:
+- trains a VAE on a standard dataset,
+- visualizes the learned 2D latent manifold,
+- and allows real-time generation of samples by exploring latent coordinates.
+
+3. Objectives
+
+- To build and train a Variational Autoencoder (VAE) on the MNIST dataset.
+- To implement ELBO-based learning using reconstruction loss + KL divergence.
+- To apply the reparameterization trick for backpropagation through stochastic sampling.
+- To visualize the 2D latent space with digit-wise clustering.
+- To create an interactive Streamlit app for real-time digit generation using z-space sliders.
+
+4. Software Requirements
+
+Operating System : Windows 10 / Windows 11
+Programming Language : Python 3.9+
+Tools / IDE : VS Code, Command Prompt / PowerShell
+Framework / UI : Streamlit
+
+Libraries:
+- torch (deep learning model implementation)
+- torchvision (MNIST dataset loading)
+- streamlit (web app interface)
+- matplotlib (plots and visualizations)
+- numpy (numerical operations)
+- scikit-learn (supportive ML utilities, if needed)
+
+5. Methodology
+
+Step 1: Data Preparation
+- Load MNIST training and test datasets using torchvision.
+- Convert images to tensor format with pixel values in [0, 1].
+
+Step 2: Model Architecture (VAE)
+- Encoder network converts flattened image (784-dim) to latent distribution parameters:
+  mean (mu) and log variance (logvar).
+- Latent sampling uses reparameterization:
+  z = mu + sigma * epsilon, where epsilon ~ N(0,1).
+- Decoder network reconstructs image from latent vector z.
+
+Step 3: Loss Function (ELBO)
+- Reconstruction Loss: Binary Cross Entropy between original and reconstructed image.
+- KL Divergence: Regularizes latent distribution toward standard normal N(0,1).
+- Total Loss = Reconstruction Loss + KL Divergence.
+
+Step 4: Training
+- Train for 10 epochs on CPU/GPU.
+- Save trained weights as vae_mnist.pth.
+
+Step 5: Visualization and Interaction
+- Encode test samples and plot their 2D latent points colored by digit class.
+- In Streamlit app, use sliders for z1 and z2.
+- Decode selected latent point to generate digit image in real time.
+
+6. Results
+
+Observed output after training and running app:
+- Distinct digit clusters visible in latent space scatter plot.
+- Smooth transition of generated digit style/shape as z1 and z2 are varied.
+- Real-time generation works correctly in Streamlit interface.
+
+Suggested report images to include:
+1) Streamlit App Main Screen (latent scatter + generated digit)
+2) Generated digits at different z values (example table/figure)
+3) Optional architecture diagram (Encoder -> Reparameterization -> Decoder)
+
+Image placeholders for your document:
+- Figure 1: Home page of VAE Latent Space Explorer
+- Figure 2: Latent space scatter plot with selected point
+- Figure 3: Generated digit output for z = (z1, z2)
+- Figure 4: VAE architecture block diagram
+
+7. Future Scope
+
+- Increase latent dimension (8/16/32) for better image quality with optional dimensionality
+  reduction for visualization.
+- Extend to Fashion-MNIST / CIFAR datasets.
+- Add interpolation animation between two latent points.
+- Deploy as a hosted web app for classroom demonstrations.
+- Compare VAE with GAN and Diffusion models for qualitative analysis.
+
+8. References
+
+- D. P. Kingma and M. Welling, "Auto-Encoding Variational Bayes," arXiv:1312.6114, 2013.
+- I. Goodfellow, Y. Bengio, and A. Courville, Deep Learning, MIT Press, 2016.
+- PyTorch Documentation: https://pytorch.org/docs/stable/index.html
+- Streamlit Documentation: https://docs.streamlit.io/
+
+9. Conclusion
+
+The VAE Latent Space Visualizer mini project successfully demonstrates how probabilistic
+generative models can learn meaningful latent representations from image data. By combining
+model training, latent space plotting, and an interactive Streamlit interface, the project provides
+a practical and intuitive understanding of VAE behavior. It is a strong educational application
+of deep generative learning aligned with AAI syllabus objectives.
